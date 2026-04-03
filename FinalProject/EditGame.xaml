@@ -1,0 +1,58 @@
+﻿<Window x:Class="FinalProject.EditGame"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:FinalProject"
+        mc:Ignorable="d"
+        Title="EditGame" Height="450" Width="800" Loaded="Window_Loaded">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"></ColumnDefinition>
+            <ColumnDefinition Width="*"></ColumnDefinition>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Column="0" Grid.Row="0" Grid.ColumnSpan="2">
+            <ToolBar DockPanel.Dock="Top">
+                <Button x:Name="btnSave" ToolTip="Save" Click="btnSave_Click">
+                    <Image Source="Images/Save.png"></Image>
+                </Button>
+                <Button x:Name="btnDelete" ToolTip="Delete" Click="btnDelete_Click">
+                    <Image Source="Images/Delete.png"></Image>
+                </Button>
+                <Button x:Name="btnClose" ToolTip="Close" Click="btnClose_Click">
+                    <Image Source="Images/Close.png"></Image>
+                </Button>
+            </ToolBar>
+        </DockPanel>
+        <Label Grid.Row="1" Grid.Column="0">Game ID</Label>
+        <Label Grid.Row="2" Grid.Column="0">Game Name</Label>
+        <Label Grid.Row="3" Grid.Column="0">Game Description</Label>
+        <Label Grid.Row="4" Grid.Column="0">Release Date</Label>
+        <Label Grid.Row="5" Grid.Column="0">Publisher Name</Label>
+        <Label Grid.Row="6" Grid.Column="0">Price</Label>
+        <Label Grid.Row="7" Grid.Column="0">Console</Label>
+        <Label Grid.Row="8" Grid.Column="0">Owner</Label>
+        <TextBox x:Name="txtID" Grid.Row="1" Grid.Column="1" HorizontalAlignment="Left" Width="100" Text="{Binding CurrentGame.GameID, Mode=TwoWay}" IsReadOnly="True"></TextBox>
+        <TextBox x:Name="txtGameName" Grid.Row="2" Grid.Column="1" HorizontalAlignment="Left" Width="100" Text="{Binding CurrentGame.GameName, Mode=TwoWay}"></TextBox>
+        <TextBox x:Name="txtGameDesc" Grid.Row="3" Grid.Column="1" HorizontalAlignment="Left" Width="100" Text="{Binding CurrentGame.GameDescription, Mode=TwoWay}"></TextBox>
+        <TextBox x:Name="txtReleaseDate" Grid.Row="4" Grid.Column="1" HorizontalAlignment="Left" Width="100" Text="{Binding CurrentGame.ReleaseDate, Mode=TwoWay}"></TextBox>
+        <TextBox x:Name="txtPublisherName" Grid.Row="5" Grid.Column="1" HorizontalAlignment="Left" Width="100" Text="{Binding CurrentGame.PublisherName, Mode=TwoWay}"></TextBox>
+        <TextBox x:Name="txtPrice" Grid.Row="6" Grid.Column="1" HorizontalAlignment="Left" Width="100" Text="{Binding CurrentGame.Price, Mode=TwoWay}"></TextBox>
+        <ComboBox x:Name="cbxConsole" Grid.Row="7" Grid.Column="1" HorizontalAlignment="left" Width="100" ItemsSource="{Binding ConsoleList}" DisplayMemberPath="ConsoleName" SelectedItem="{Binding CurrentGame.Console, Mode=TwoWay}"></ComboBox>
+        <ComboBox x:Name="cbxOwner" Grid.Row="8" Grid.Column="1" HorizontalAlignment="left" Width="100" ItemsSource="{Binding OwnerList}" DisplayMemberPath="FullName" SelectedItem="{Binding CurrentGame.Owner, Mode=TwoWay}"></ComboBox>
+
+    </Grid>
+</Window>
